@@ -1,0 +1,74 @@
+{
+  "schema": "tamv.external-integration-ledger.v1",
+  "reviewedAt": "2026-12-04",
+  "destination": "TAMV Creator Intelligence",
+  "sourceProfile": "https://github.com/OsoPanda1",
+  "sources": [
+    {
+      "repository": "OsoPanda1/desarrollo-tamv-online-network",
+      "commit": "a208afa0783608294f1353b936055e0bbcc28670",
+      "license": "Apache-2.0"
+    },
+    {
+      "repository": "OsoPanda1/ISABELLA-VERSION-TERMINUS-V6",
+      "commit": "d4ae311676014d79d20ba00f945ab11e74edb77e",
+      "license": "NOASSERTION"
+    },
+    {
+      "repository": "OsoPanda1/OsoPanda1",
+      "commit": "a08ee917c8554190cbf61fd123fd40c86cb124ed",
+      "license": "NOASSERTION"
+    }
+  ],
+  "capabilities": [
+    {
+      "capability": "Inventario público de 145 repositorios y clasificación de adopción",
+      "source": "GitHub public repository metadata",
+      "outcome": "Catálogo local, explorador y API pública de solo lectura",
+      "status": "in_progress",
+      "next_action": "Validar recuento, filtros, procedencia y respuesta HTTP"
+    },
+    {
+      "capability": "Adopción gobernada de repositorios en SDK",
+      "source": "ETIA, registros de ecosistema y quality gates de las fuentes fijadas",
+      "outcome": "Evaluador neutral de licencia, fork, duplicado, vacío y riesgo",
+      "status": "in_progress",
+      "next_action": "Ejecutar pruebas del SDK y de la aplicación"
+    },
+    {
+      "capability": "Gobernanza, evidencia, HCU, investigación, autenticación y membresías",
+      "source": "Proyecto principal e Isabella Terminus",
+      "outcome": "Conservar y reutilizar los módulos existentes de TanStack; no sustituirlos por Next.js ni por un servidor Node",
+      "status": "preserved",
+      "next_action": "Verificar regresiones y despliegue"
+    },
+    {
+      "capability": "Forks y utilidades de scraping, userbots, acceso remoto o evasión",
+      "source": "Metadatos del perfil",
+      "outcome": "No adoptados; visibles solo como inventario excluido",
+      "status": "excluded",
+      "next_action": "Ninguna; una revisión humana nueva sería obligatoria"
+    },
+    {
+      "capability": "Código de repositorios originales aún no inspeccionado",
+      "source": "145 repositorios públicos",
+      "outcome": "Clasificado por metadatos; no se afirma inspección ni ejecución completa",
+      "status": "pending",
+      "next_action": "Revisión por capacidad, licencia y versión antes de portar código adicional"
+    },
+    {
+      "capability": "Datos, usuarios, credenciales y proveedores externos",
+      "source": "No se adjuntaron exportaciones ni credenciales",
+      "outcome": "No migrados ni solicitados en esta integración de metadatos",
+      "status": "blocked_external",
+      "next_action": "Solicitar exportaciones o secretos solo cuando una capacidad concreta los requiera"
+    },
+    {
+      "capability": "Despliegue público",
+      "source": "Aplicación actual",
+      "outcome": "Publicar solo tras compilación, pruebas y verificación del flujo principal",
+      "status": "in_progress",
+      "next_action": "Ejecutar aceptación y usar la publicación de Lovable"
+    }
+  ]
+}

@@ -16,6 +16,7 @@ import { Route as AuditRouteImport } from './routes/audit'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AuthCallbackRouteImport } from './routes/auth-callback'
 import { Route as BillingRouteImport } from './routes/billing'
+import { Route as EcosystemRouteImport } from './routes/ecosystem'
 import { Route as ExagonRouteImport } from './routes/exagon'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as GuideRouteImport } from './routes/guide'
@@ -50,6 +51,7 @@ import { Route as ApiTamvGenesisRouteImport } from './routes/api.tamv.genesis'
 import { Route as ApiTamvStatusRouteImport } from './routes/api.tamv.status'
 import { Route as ApiVoiceGenerateRouteImport } from './routes/api.voice.generate'
 import { Route as ApiWebhooksProviderRouteImport } from './routes/api.webhooks.$provider'
+import { Route as ApiPublicTamvEcosystemRouteImport } from './routes/api.public.tamv.ecosystem'
 import { Route as ApiPublicTamvProjectsRouteImport } from './routes/api.public.tamv.projects'
 import { Route as ApiTamvHypercoreAuditRouteImport } from './routes/api.tamv.hypercore.audit'
 import { Route as ApiTamvHypercoreMetricsRouteImport } from './routes/api.tamv.hypercore.metrics'
@@ -87,6 +89,11 @@ const AuthCallbackRoute = AuthCallbackRouteImport.update({
 const BillingRoute = BillingRouteImport.update({
   id: '/billing',
   path: '/billing',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EcosystemRoute = EcosystemRouteImport.update({
+  id: '/ecosystem',
+  path: '/ecosystem',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ExagonRoute = ExagonRouteImport.update({
@@ -259,6 +266,11 @@ const ApiWebhooksProviderRoute = ApiWebhooksProviderRouteImport.update({
   path: '/api/webhooks/$provider',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicTamvEcosystemRoute = ApiPublicTamvEcosystemRouteImport.update({
+  id: '/api/public/tamv/ecosystem',
+  path: '/api/public/tamv/ecosystem',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicTamvProjectsRoute = ApiPublicTamvProjectsRouteImport.update({
   id: '/api/public/tamv/projects',
   path: '/api/public/tamv/projects',
@@ -283,6 +295,7 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/auth-callback': typeof AuthCallbackRoute
   '/billing': typeof BillingRoute
+  '/ecosystem': typeof EcosystemRoute
   '/exagon': typeof ExagonRoute
   '/faq': typeof FaqRoute
   '/guide': typeof GuideRoute
@@ -317,6 +330,7 @@ export interface FileRoutesByFullPath {
   '/api/tamv/status': typeof ApiTamvStatusRoute
   '/api/voice/generate': typeof ApiVoiceGenerateRoute
   '/api/webhooks/$provider': typeof ApiWebhooksProviderRoute
+  '/api/public/tamv/ecosystem': typeof ApiPublicTamvEcosystemRoute
   '/api/public/tamv/projects': typeof ApiPublicTamvProjectsRoute
   '/api/tamv/hypercore/audit': typeof ApiTamvHypercoreAuditRoute
   '/api/tamv/hypercore/metrics': typeof ApiTamvHypercoreMetricsRoute
@@ -329,6 +343,7 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/auth-callback': typeof AuthCallbackRoute
   '/billing': typeof BillingRoute
+  '/ecosystem': typeof EcosystemRoute
   '/exagon': typeof ExagonRoute
   '/faq': typeof FaqRoute
   '/guide': typeof GuideRoute
@@ -363,6 +378,7 @@ export interface FileRoutesByTo {
   '/api/tamv/status': typeof ApiTamvStatusRoute
   '/api/voice/generate': typeof ApiVoiceGenerateRoute
   '/api/webhooks/$provider': typeof ApiWebhooksProviderRoute
+  '/api/public/tamv/ecosystem': typeof ApiPublicTamvEcosystemRoute
   '/api/public/tamv/projects': typeof ApiPublicTamvProjectsRoute
   '/api/tamv/hypercore/audit': typeof ApiTamvHypercoreAuditRoute
   '/api/tamv/hypercore/metrics': typeof ApiTamvHypercoreMetricsRoute
@@ -376,6 +392,7 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/auth-callback': typeof AuthCallbackRoute
   '/billing': typeof BillingRoute
+  '/ecosystem': typeof EcosystemRoute
   '/exagon': typeof ExagonRoute
   '/faq': typeof FaqRoute
   '/guide': typeof GuideRoute
@@ -410,6 +427,7 @@ export interface FileRoutesById {
   '/api/tamv/status': typeof ApiTamvStatusRoute
   '/api/voice/generate': typeof ApiVoiceGenerateRoute
   '/api/webhooks/$provider': typeof ApiWebhooksProviderRoute
+  '/api/public/tamv/ecosystem': typeof ApiPublicTamvEcosystemRoute
   '/api/public/tamv/projects': typeof ApiPublicTamvProjectsRoute
   '/api/tamv/hypercore/audit': typeof ApiTamvHypercoreAuditRoute
   '/api/tamv/hypercore/metrics': typeof ApiTamvHypercoreMetricsRoute
@@ -424,6 +442,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/auth-callback'
     | '/billing'
+    | '/ecosystem'
     | '/exagon'
     | '/faq'
     | '/guide'
@@ -458,6 +477,7 @@ export interface FileRouteTypes {
     | '/api/tamv/status'
     | '/api/voice/generate'
     | '/api/webhooks/$provider'
+    | '/api/public/tamv/ecosystem'
     | '/api/public/tamv/projects'
     | '/api/tamv/hypercore/audit'
     | '/api/tamv/hypercore/metrics'
@@ -470,6 +490,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/auth-callback'
     | '/billing'
+    | '/ecosystem'
     | '/exagon'
     | '/faq'
     | '/guide'
@@ -504,6 +525,7 @@ export interface FileRouteTypes {
     | '/api/tamv/status'
     | '/api/voice/generate'
     | '/api/webhooks/$provider'
+    | '/api/public/tamv/ecosystem'
     | '/api/public/tamv/projects'
     | '/api/tamv/hypercore/audit'
     | '/api/tamv/hypercore/metrics'
@@ -516,6 +538,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/auth-callback'
     | '/billing'
+    | '/ecosystem'
     | '/exagon'
     | '/faq'
     | '/guide'
@@ -550,6 +573,7 @@ export interface FileRouteTypes {
     | '/api/tamv/status'
     | '/api/voice/generate'
     | '/api/webhooks/$provider'
+    | '/api/public/tamv/ecosystem'
     | '/api/public/tamv/projects'
     | '/api/tamv/hypercore/audit'
     | '/api/tamv/hypercore/metrics'
@@ -563,6 +587,7 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   AuthCallbackRoute: typeof AuthCallbackRoute
   BillingRoute: typeof BillingRoute
+  EcosystemRoute: typeof EcosystemRoute
   ExagonRoute: typeof ExagonRoute
   FaqRoute: typeof FaqRoute
   GuideRoute: typeof GuideRoute
@@ -597,6 +622,7 @@ export interface RootRouteChildren {
   ApiTamvStatusRoute: typeof ApiTamvStatusRoute
   ApiVoiceGenerateRoute: typeof ApiVoiceGenerateRoute
   ApiWebhooksProviderRoute: typeof ApiWebhooksProviderRoute
+  ApiPublicTamvEcosystemRoute: typeof ApiPublicTamvEcosystemRoute
   ApiPublicTamvProjectsRoute: typeof ApiPublicTamvProjectsRoute
   ApiTamvHypercoreAuditRoute: typeof ApiTamvHypercoreAuditRoute
   ApiTamvHypercoreMetricsRoute: typeof ApiTamvHypercoreMetricsRoute
@@ -651,6 +677,13 @@ declare module '@tanstack/react-router' {
       path: '/billing'
       fullPath: '/billing'
       preLoaderRoute: typeof BillingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ecosystem': {
+      id: '/ecosystem'
+      path: '/ecosystem'
+      fullPath: '/ecosystem'
+      preLoaderRoute: typeof EcosystemRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/exagon': {
@@ -891,6 +924,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiWebhooksProviderRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/tamv/ecosystem': {
+      id: '/api/public/tamv/ecosystem'
+      path: '/api/public/tamv/ecosystem'
+      fullPath: '/api/public/tamv/ecosystem'
+      preLoaderRoute: typeof ApiPublicTamvEcosystemRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/tamv/projects': {
       id: '/api/public/tamv/projects'
       path: '/api/public/tamv/projects'
@@ -923,6 +963,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   AuthCallbackRoute: AuthCallbackRoute,
   BillingRoute: BillingRoute,
+  EcosystemRoute: EcosystemRoute,
   ExagonRoute: ExagonRoute,
   FaqRoute: FaqRoute,
   GuideRoute: GuideRoute,
@@ -957,6 +998,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiTamvStatusRoute: ApiTamvStatusRoute,
   ApiVoiceGenerateRoute: ApiVoiceGenerateRoute,
   ApiWebhooksProviderRoute: ApiWebhooksProviderRoute,
+  ApiPublicTamvEcosystemRoute: ApiPublicTamvEcosystemRoute,
   ApiPublicTamvProjectsRoute: ApiPublicTamvProjectsRoute,
   ApiTamvHypercoreAuditRoute: ApiTamvHypercoreAuditRoute,
   ApiTamvHypercoreMetricsRoute: ApiTamvHypercoreMetricsRoute,

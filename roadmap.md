@@ -1,5 +1,12 @@
 # Actualización TAMV
 
+## Integración del perfil OsoPanda1 y despliegue (2026-12-04)
+- [ ] Inventariar los repositorios públicos y clasificar capacidades, licencias, dependencias y riesgos.
+- [ ] Incorporar repositorios privados: bloqueado hasta que el propietario los importe mediante la conexión GitHub de Lovable; no solicitar tokens.
+- [ ] Integrar las capacidades compatibles sin sustituir TanStack, la certificación ni la gobernanza existentes.
+- [ ] Corregir regresiones y verificar compilación, pruebas, rutas y flujos principales.
+- [ ] Publicar la app solo después de las comprobaciones; documentar cualquier activación externa pendiente.
+
 ## Unificación Isabella / Horizon y aceptación
 - [ ] Incorporar controles de Isabella y acciones de Horizon en una experiencia única.
 - [ ] Añadir pruebas E2E reproducibles de aprobación, evidencia, consentimiento y sellado.

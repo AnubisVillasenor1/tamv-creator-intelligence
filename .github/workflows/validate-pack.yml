@@ -96,6 +96,9 @@ jobs:
       - name: Lint application
         run: bun run lint
 
+      - name: Validate the pinned public ecosystem catalog
+        run: bun run catalog:check
+
       - name: Run unit and routing tests
         run: bun run test
 

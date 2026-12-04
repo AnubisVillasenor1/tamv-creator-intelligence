@@ -13,6 +13,7 @@ import {
   FileClock,
   FlaskConical,
   GraduationCap,
+  Github,
   Hexagon,
   Orbit,
   LayoutDashboard,

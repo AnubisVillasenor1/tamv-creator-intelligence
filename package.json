@@ -17,6 +17,8 @@
     "research:import": "python scripts/import-research-corpus.py",
     "docs:check": "node scripts/validate-documentation-links.mjs",
     "docs:check:test": "node scripts/test-documentation-links.mjs",
+    "catalog:check": "node scripts/validate-osopanda-catalog.mjs",
+    "catalog:sync": "node scripts/sync-osopanda-catalog.mjs --write",
     "test:watch": "vitest",
     "tamv:check": "node scripts/tamv-certification.mjs --check && bash tamv-pack/scripts/validate-pack.sh && node scripts/validate-skills-sh.mjs",
     "tamv:hash": "node scripts/tamv-certification.mjs --update-hashes",

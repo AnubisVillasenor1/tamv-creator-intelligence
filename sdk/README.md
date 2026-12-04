@@ -61,6 +61,27 @@ await client.audit(project.id);
 
 Operaciones: list, create, configure, approve, evaluate, audit. Requieren token de sesión válido y controles de versión del servidor. Lee la respuesta real antes de asumir el ID de proyecto o la versión esperada.
 
+## Adopción gobernada de repositorios
+
+`evaluateRepositoryAdoption` clasifica metadatos públicos como `candidate`, `review`, `reference`, `duplicate`, `empty` o `excluded`. No descarga, instala ni ejecuta código y `executionGranted` siempre es `false`.
+
+```js
+import { evaluateRepositoryAdoption } from "@tamv/governance-sdk";
+
+const decision = evaluateRepositoryAdoption({
+  name: "proyecto-original",
+  language: "TypeScript",
+  license: "Apache-2.0",
+  fork: false,
+  size: 120,
+});
+if (decision.adoptable) await requestHumanReview(decision.requiredControls);
+```
+
+Un candidato todavía requiere propiedad y licencia, procedencia, análisis de dependencias y secretos, privacidad, pruebas aisladas, aprobación humana y release trazable. Los forks y patrones de acceso remoto, scraping o userbots se excluyen por defecto. La clasificación por metadatos no demuestra seguridad ni autoría.
+
+El catálogo público queda disponible en `GET /api/public/tamv/ecosystem` con `q`, `status`, `capability`, `limit` (1–50) y `offset`. No requiere token porque solo devuelve la instantánea pública incluida en el release.
+
 ## Pruebas
 
 Ejecuta node --test sdk/tests/*.test.mjs.

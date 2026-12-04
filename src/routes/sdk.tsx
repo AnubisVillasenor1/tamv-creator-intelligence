@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { Braces, Check, Copy, GitBranch, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 export const Route = createFileRoute("/sdk")({
