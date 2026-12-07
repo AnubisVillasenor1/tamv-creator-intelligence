@@ -70,7 +70,7 @@ const DEFAULT_BASE_URL = "https://skills.sh/api/v1";
 const DEFAULT_TIMEOUT_MS = 10_000;
 
 function parseIntegerHeader(value: string | null): number | null {
-  if (value === null || !/^\\d+$/.test(value)) return null;
+  if (value === null || !/^\d+$/.test(value)) return null;
   const parsed = Number(value);
   return Number.isSafeInteger(parsed) ? parsed : null;
 }
@@ -85,7 +85,7 @@ function rateLimitFrom(response: Response): SkillsShRateLimit {
 }
 
 function validateSkillId(id: string): string[] {
-  if (typeof id !== "string" || id.length > 300 || id.startsWith("/") || id.includes("\\\\") || id.includes("?") || id.includes("#")) {
+  if (typeof id !== "string" || id.length > 300 || id.startsWith("/") || id.includes("\\") || id.includes("?") || id.includes("#")) {
     throw new TypeError("Invalid skills.sh skill id.");
   }
   const segments = id.split("/");
@@ -97,7 +97,7 @@ function validateSkillId(id: string): string[] {
 
 export function createSkillsShClient(options: SkillsShClientOptions) {
   const fetchImpl = options.fetchImpl ?? fetch;
-  const baseUrl = (options.baseUrl ?? DEFAULT_BASE_URL).replace(/\\/$/, "");
+  const baseUrl = (options.baseUrl ?? DEFAULT_BASE_URL).replace(/\/$/, "");
   const timeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS;
 
   if (!baseUrl.startsWith("https://")) {
@@ -113,7 +113,7 @@ export function createSkillsShClient(options: SkillsShClientOptions) {
       throw new SkillsShConfigurationError("Missing Vercel OIDC token for skills.sh API access.");
     }
 
-    const url = new URL(`${baseUrl}/${path.replace(/^\\//, "")}`);
+    const url = new URL(`${baseUrl}/${path.replace(/^\//, "")}`);
     for (const [key, value] of Object.entries(query ?? {})) {
       if (value !== undefined) url.searchParams.set(key, String(value));
     }
