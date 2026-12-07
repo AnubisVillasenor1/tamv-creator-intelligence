@@ -45,11 +45,12 @@ function stableJson(value: unknown): string {
 export async function recomputeReviewAudit(
   review: Review,
   declared: DeclaredReviewAudit,
+  consentGranted: boolean,
   certificationValid: boolean,
 ): Promise<RecomputedReviewAudit> {
   const governance = authorizeGovernedCapability({
     capability: "creator.review",
-    consentGranted: true,
+    consentGranted,
     certificationValid,
   });
   if (!governance.allowed) {
