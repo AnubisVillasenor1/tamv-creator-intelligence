@@ -21,6 +21,7 @@
 - [Facturación, membresías y donaciones](BILLING-MEMBERSHIP-AND-DONATIONS.md)
 
 ## Arquitectura y contratos
+- [Integración API skills.sh y OIDC](SKILLS-SH-API-INTEGRATION.md)
 - [Referencia de arquitectura operativa](ARCHITECTURE-REFERENCE.md)
 - [Arquitectura unificada del Creator OS](TAMV-CREATOR-OS-UNIFIED-ARCHITECTURE.md)
 - [Superficie API y contratos de error](API-SURFACE-AND-ERROR-CONTRACTS.md)
