@@ -6,6 +6,17 @@ import type { Review } from "../lib/content-schema";
 
 beforeAll(() => {
   Object.defineProperty(globalThis, "crypto", { value: webcrypto, configurable: true });
+  it("fails closed when explicit consent is absent", async () => {
+    await expect(
+      recomputeReviewAudit(
+        review,
+        { runId: "run-1", model: "model", timestamp: "2026-11-19T00:00:00.000Z" },
+        false,
+        true,
+      ),
+    ).rejects.toThrow("TAMV_REVIEW_GOVERNANCE_DENIED");
+  });
+
 });
 
 const review: Review = {
@@ -29,6 +40,7 @@ describe("saved review audit recomputation", () => {
         skillEvidence: "forged",
       },
       true,
+      true,
     );
 
     expect(audit.hash).not.toBe("forged");
@@ -45,6 +57,7 @@ describe("saved review audit recomputation", () => {
       recomputeReviewAudit(
         review,
         { runId: "run-1", model: "model", timestamp: "2026-11-19T00:00:00.000Z" },
+        true,
         false,
       ),
     ).rejects.toThrow("TAMV_REVIEW_GOVERNANCE_DENIED");
