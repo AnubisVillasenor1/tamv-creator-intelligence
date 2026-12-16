@@ -1,4 +1,4 @@
-export { evaluateExecutionPermit, createPermitGovernanceEventually, PERMIT_POLICY_VERSION } from "./permit.mjs";
+export { evaluateExecutionPermit, createPermitGovernance, PERMIT_POLICY_VERSION } from "./permit.mjs";
 export { evaluateRepositoryAdoption, classifyRepositoryCapability, REPOSITORY_ADOPTION_POLICY } from "./repository.mjs";
 export const POLICY_VERSION = "tamv.governance.v1";
 export const CORE_CONTROLS = Object.freeze([
