@@ -93,7 +93,7 @@ export const saveReviewToProject = createServerFn({ method: "POST" })
     if (!certification.certified) {
       throw new Error("La distribución TAMV no está certificada; no se puede guardar evidencia de gobernanza.");
     }
-    const audit = await recomputeReviewAudit(data.review, data.audit, certification.certified);
+    const audit = await recomputeReviewAudit(data.review, data.audit, data.saveConsent, certification.certified);
 
     const payload = {
       schema: "tamv.review.saved.v2",
